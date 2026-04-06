@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/auth/presentation/bloc/auth_state.dart';
+
+class MainShell extends StatelessWidget {
+  final StatefulNavigationShell navigationShell;
+
+  const MainShell({super.key, required this.navigationShell});
+
+  Widget _svgIcon(String asset, bool active) {
+    return SvgPicture.asset(
+      'assets/icons/$asset',
+      width: 24,
+      height: 24,
+      colorFilter: ColorFilter.mode(
+        active ? Colors.black : Colors.grey,
+        BlendMode.srcIn,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final currentIndex = navigationShell.currentIndex;
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthInitial) {
+          context.go('/');
+        }
+      },
+      child: Scaffold(
+        body: navigationShell,
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: currentIndex,
+          onTap: (index) => navigationShell.goBranch(index),
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.black,
+          unselectedItemColor: Colors.grey,
+          showSelectedLabels: false,
+          showUnselectedLabels: false,
+          elevation: 8,
+          items: [
+            BottomNavigationBarItem(
+              icon: _svgIcon('home.svg', currentIndex == 0),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: _svgIcon('wishlist.svg', currentIndex == 1),
+              label: 'Wishlist',
+            ),
+            BottomNavigationBarItem(
+              icon: _svgIcon('cart.svg', currentIndex == 2),
+              label: 'Cart',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:fakeapi.platzi.com)",
+      "WebFetch(domain:api.escuelajs.co)",
+      "Bash(curl:*)",
+      "Bash(flutter pub:*)",
+      "Bash(flutter analyze:*)"
+    ]
+  }
+}
