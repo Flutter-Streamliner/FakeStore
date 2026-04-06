@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_text_field.dart';
@@ -63,7 +64,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       child: Center(
                         child: SvgPicture.asset(
-                          'assets/icons/back_arrow.svg',
+                          AppAssets.backArrow,
                           width: 20,
                           height: 20,
                         ),
@@ -98,7 +99,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: SvgPicture.asset(
-                          'assets/icons/eye.svg',
+                          AppAssets.eye,
                           width: 20,
                           height: 20,
                           colorFilter: const ColorFilter.mode(

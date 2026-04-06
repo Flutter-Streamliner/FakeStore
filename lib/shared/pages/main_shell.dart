@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/app_assets.dart';
 import '../../core/constants/app_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
@@ -15,7 +16,7 @@ class MainShell extends StatelessWidget {
 
   Widget _svgIcon(String asset, bool active) {
     return SvgPicture.asset(
-      'assets/icons/$asset',
+      asset,
       width: 24,
       height: 24,
       colorFilter: ColorFilter.mode(
@@ -47,15 +48,15 @@ class MainShell extends StatelessWidget {
           elevation: 8,
           items: [
             BottomNavigationBarItem(
-              icon: _svgIcon('home.svg', currentIndex == 0),
+              icon: _svgIcon(AppAssets.home, currentIndex == 0),
               label: AppText.navHome,
             ),
             BottomNavigationBarItem(
-              icon: _svgIcon('wishlist.svg', currentIndex == 1),
+              icon: _svgIcon(AppAssets.wishlist, currentIndex == 1),
               label: AppText.navWishlist,
             ),
             BottomNavigationBarItem(
-              icon: _svgIcon('cart.svg', currentIndex == 2),
+              icon: _svgIcon(AppAssets.cart, currentIndex == 2),
               label: AppText.navCart,
             ),
           ],

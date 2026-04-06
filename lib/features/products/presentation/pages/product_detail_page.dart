@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/product_image.dart';
@@ -34,7 +35,7 @@ class ProductDetailPage extends StatelessWidget {
                   GestureDetector(
                     onTap: () => context.pop(),
                     child: SvgPicture.asset(
-                      'assets/icons/arrow-left.svg',
+                      AppAssets.arrowLeft,
                       width: 24,
                       height: 24,
                     ),
@@ -49,8 +50,8 @@ class ProductDetailPage extends StatelessWidget {
                             .add(ToggleWishlistItem(product)),
                         child: SvgPicture.asset(
                           isWishlisted
-                              ? 'assets/icons/heart.svg'
-                              : 'assets/icons/wishlist.svg',
+                              ? AppAssets.heart
+                              : AppAssets.wishlist,
                           width: 24,
                           height: 24,
                         ),
@@ -97,7 +98,7 @@ class ProductDetailPage extends StatelessWidget {
                         Row(
                           children: [
                             SvgPicture.asset(
-                              'assets/icons/star.svg',
+                              AppAssets.star,
                               width: 16,
                               height: 16,
                             ),

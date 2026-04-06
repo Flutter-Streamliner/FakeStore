@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/logout_header.dart';
@@ -129,7 +130,7 @@ class _CartItemTile extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
         child: SvgPicture.asset(
-          'assets/icons/delete.svg',
+          AppAssets.delete,
           width: 24,
           height: 24,
           colorFilter:
@@ -201,7 +202,7 @@ class _QuantitySelector extends StatelessWidget {
                       ),
                     ),
                 child: SvgPicture.asset(
-                  'assets/icons/minus-circle.svg',
+                  AppAssets.minusCircle,
                   width: 18,
                   height: 18,
                 ),
@@ -228,7 +229,7 @@ class _QuantitySelector extends StatelessWidget {
                       ),
                     ),
                 child: SvgPicture.asset(
-                  'assets/icons/plus-circle.svg',
+                  AppAssets.plusCircle,
                   width: 18,
                   height: 18,
                 ),

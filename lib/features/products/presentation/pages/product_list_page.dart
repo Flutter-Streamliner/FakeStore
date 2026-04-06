@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/logout_header.dart';
@@ -182,8 +183,8 @@ class _ProductCard extends StatelessWidget {
                                     .add(ToggleWishlistItem(product)),
                                 child: SvgPicture.asset(
                                   isWishlisted
-                                      ? 'assets/icons/heart.svg'
-                                      : 'assets/icons/wishlist.svg',
+                                      ? AppAssets.heart
+                                      : AppAssets.wishlist,
                                   width: 20,
                                   height: 20,
                                 ),
@@ -202,7 +203,7 @@ class _ProductCard extends StatelessWidget {
                     Row(
                       children: [
                         SvgPicture.asset(
-                          'assets/icons/star.svg',
+                          AppAssets.star,
                           width: 14,
                           height: 14,
                         ),

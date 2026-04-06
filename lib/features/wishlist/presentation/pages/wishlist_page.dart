@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/logout_header.dart';
@@ -109,7 +110,7 @@ class _WishlistItemCard extends StatelessWidget {
                             .read<WishlistBloc>()
                             .add(ToggleWishlistItem(product)),
                         child: SvgPicture.asset(
-                          'assets/icons/heart.svg',
+                          AppAssets.heart,
                           width: 20,
                           height: 20,
                         ),

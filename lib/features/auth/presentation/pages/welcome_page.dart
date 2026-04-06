@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -16,7 +17,7 @@ class WelcomePage extends StatelessWidget {
         height: double.infinity,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/img/welcome_bg.png'),
+            image: AssetImage(AppAssets.welcomeBg),
             fit: BoxFit.cover,
             alignment: Alignment.topCenter,
           ),
@@ -31,7 +32,7 @@ class WelcomePage extends StatelessWidget {
                 child: Column(
                   children: [
                     SvgPicture.asset(
-                      'assets/icons/logo.svg',
+                      AppAssets.logo,
                       width: 72,
                       height: 72,
                     ),
