@@ -3,16 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_assets.dart';
-import '../../../../core/constants/app_text.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../../../shared/widgets/product_image.dart';
-import '../../../cart/presentation/bloc/cart_bloc.dart';
-import '../../../cart/presentation/bloc/cart_event.dart';
-import '../../../wishlist/presentation/bloc/wishlist_bloc.dart';
-import '../../../wishlist/presentation/bloc/wishlist_event.dart';
-import '../../../wishlist/presentation/bloc/wishlist_state.dart';
-import '../../domain/entities/product.dart';
+import 'package:fakestore/core/constants/app_assets.dart';
+import 'package:fakestore/core/constants/app_text.dart';
+import 'package:fakestore/core/theme/app_theme.dart';
+import 'package:fakestore/shared/widgets/product_image.dart';
+import 'package:fakestore/features/cart/presentation/bloc/cart_bloc.dart';
+import 'package:fakestore/features/cart/presentation/bloc/cart_event.dart';
+import 'package:fakestore/features/wishlist/presentation/bloc/wishlist_bloc.dart';
+import 'package:fakestore/features/wishlist/presentation/bloc/wishlist_event.dart';
+import 'package:fakestore/features/wishlist/presentation/bloc/wishlist_state.dart';
+import 'package:fakestore/features/products/domain/entities/product.dart';
 
 class ProductDetailPage extends StatelessWidget {
   final Product product;
