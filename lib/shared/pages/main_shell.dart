@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
 
@@ -17,7 +18,7 @@ class MainShell extends StatelessWidget {
       width: 24,
       height: 24,
       colorFilter: ColorFilter.mode(
-        active ? Colors.black : Colors.grey,
+        active ? AppColors.textBlack : AppColors.grey,
         BlendMode.srcIn,
       ),
     );
@@ -38,8 +39,8 @@ class MainShell extends StatelessWidget {
           currentIndex: currentIndex,
           onTap: (index) => navigationShell.goBranch(index),
           type: BottomNavigationBarType.fixed,
-          selectedItemColor: Colors.black,
-          unselectedItemColor: Colors.grey,
+          selectedItemColor: AppColors.textBlack,
+          unselectedItemColor: AppColors.grey,
           showSelectedLabels: false,
           showUnselectedLabels: false,
           elevation: 8,

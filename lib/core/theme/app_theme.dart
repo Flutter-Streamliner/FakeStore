@@ -20,6 +20,8 @@ class AppColors {
   static const Color priceValueText = Color(0xFF3A3A3A);
   static const Color borderLight = Color(0x1A000000);
   static const Color deleteRed = Color(0xFFFF3B30);
+  static const Color grey = Color(0xFF9E9E9E);
+  static const Color greyLight = Color(0xFFEEEEEE);
   static const Color textBlack = Color(0xFF000000);
   static const Color textBlack50 = Color(0x80000000);
   static const Color textBlack75 = Color(0xBF000000);

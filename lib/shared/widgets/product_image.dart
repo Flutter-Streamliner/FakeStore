@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
+
 class ProductImage extends StatelessWidget {
   final String imageUrl;
   final double? width;
@@ -25,7 +27,7 @@ class ProductImage extends StatelessWidget {
       placeholder: (context, url) => Container(
         width: width,
         height: height,
-        color: Colors.grey.shade200,
+        color: AppColors.greyLight,
         child: const Center(
           child: CircularProgressIndicator(strokeWidth: 2),
         ),
@@ -33,8 +35,8 @@ class ProductImage extends StatelessWidget {
       errorWidget: (context, url, error) => Container(
         width: width,
         height: height,
-        color: Colors.grey.shade200,
-        child: const Icon(Icons.image_not_supported, color: Colors.grey),
+        color: AppColors.greyLight,
+        child: const Icon(Icons.image_not_supported, color: AppColors.grey),
       ),
     );
   }
