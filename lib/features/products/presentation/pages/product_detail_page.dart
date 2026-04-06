@@ -95,6 +95,13 @@ class ProductDetailPage extends StatelessWidget {
                           style: AppTextStyles.detailCategory(),
                         ),
                         const SizedBox(height: 8),
+                        Text(
+                          product.description,
+                          style: AppTextStyles.detailCategory(),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 8),
                         Row(
                           children: [
                             SvgPicture.asset(
