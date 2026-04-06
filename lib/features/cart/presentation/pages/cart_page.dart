@@ -41,8 +41,10 @@ class CartPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   itemCount: state.items.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 24),
-                  itemBuilder: (context, index) =>
-                      CartItemTile(item: state.items[index]),
+                  itemBuilder: (context, index) {
+                    final item = state.items[index];
+                    return CartItemTile(key: ValueKey(item.product.id), item: item);
+                  },
                 );
               },
             ),

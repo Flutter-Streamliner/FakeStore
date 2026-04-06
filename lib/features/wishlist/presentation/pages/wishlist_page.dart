@@ -40,8 +40,10 @@ class WishlistPage extends StatelessWidget {
                   return ListView.separated(
                     itemCount: state.products.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 8),
-                    itemBuilder: (context, index) =>
-                        WishlistItemCard(product: state.products[index]),
+                    itemBuilder: (context, index) {
+                      final product = state.products[index];
+                      return WishlistItemCard(key: ValueKey(product.id), product: product);
+                    },
                   );
                 },
               ),

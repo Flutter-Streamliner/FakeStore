@@ -101,7 +101,8 @@ class _ProductListPageState extends State<ProductListPage> {
                                 Center(child: CircularProgressIndicator()),
                           );
                         }
-                        return ProductCard(product: state.products[index]);
+                        final product = state.products[index];
+                        return ProductCard(key: ValueKey(product.id), product: product);
                       },
                     );
                   }
