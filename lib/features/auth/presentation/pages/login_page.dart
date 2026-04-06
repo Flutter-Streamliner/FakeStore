@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../bloc/auth_bloc.dart';
@@ -71,17 +72,17 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   const SizedBox(height: 28),
                   Text(
-                    'Welcome back! Glad\nto see you, Again!',
+                    AppText.loginHeading,
                     style: AppTextStyles.heading(),
                   ),
                   const SizedBox(height: 32),
                   AppTextField(
                     controller: _emailController,
-                    hintText: 'Enter your username',
+                    hintText: AppText.hintUsername,
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return AppText.validationEmail;
                       }
                       return null;
                     },
@@ -89,7 +90,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 16),
                   AppTextField(
                     controller: _passwordController,
-                    hintText: 'Enter your password',
+                    hintText: AppText.hintPassword,
                     obscureText: _obscurePassword,
                     suffixIcon: GestureDetector(
                       onTap: () =>
@@ -109,7 +110,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
+                        return AppText.validationPassword;
                       }
                       return null;
                     },
@@ -144,7 +145,7 @@ class _LoginPageState extends State<LoginPage> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : Text('Login', style: AppTextStyles.buttonLabel()),
+                              : Text(AppText.login, style: AppTextStyles.buttonLabel()),
                         ),
                       );
                     },

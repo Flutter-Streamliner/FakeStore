@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/logout_header.dart';
 import '../../../../shared/widgets/product_image.dart';
@@ -22,7 +23,7 @@ class CartPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
             child: LogoutHeader(
-              title: Text('Cart', style: AppTextStyles.welcomeTitle()),
+              title: Text(AppText.cart, style: AppTextStyles.welcomeTitle()),
             ),
           ),
           const SizedBox(height: 54),
@@ -32,7 +33,7 @@ class CartPage extends StatelessWidget {
                 if (state.items.isEmpty) {
                   return Center(
                     child: Text(
-                      'Your cart is empty',
+                      AppText.cartEmpty,
                       style: AppTextStyles.urbanist(
                         fontSize: 16,
                         color: AppColors.hintText,
@@ -67,7 +68,7 @@ class CartPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text('Cart total',
+                            Text(AppText.cartTotal,
                                 style: AppTextStyles.cartTotalLabel()),
                             const SizedBox(height: 4),
                             Text(
@@ -85,11 +86,11 @@ class CartPage extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
                                       content:
-                                          Text('Checkout coming soon!')),
+                                          Text(AppText.checkoutComingSoon)),
                                 );
                               },
                               style: AppButtonStyles.primary,
-                              child: Text('Checkout',
+                              child: Text(AppText.checkout,
                                   style: AppTextStyles.buttonLabel()),
                             ),
                           ),

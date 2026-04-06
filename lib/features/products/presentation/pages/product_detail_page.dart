@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/product_image.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
@@ -107,7 +108,7 @@ class ProductDetailPage extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              '${product.reviewCount} Reviews',
+                              AppText.reviews(product.reviewCount),
                               style: AppTextStyles.detailReviews(),
                             ),
                           ],
@@ -128,7 +129,7 @@ class ProductDetailPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text('Price',
+                            Text(AppText.price,
                                 style: AppTextStyles.priceLabel()),
                             const SizedBox(height: 8),
                             Text(
@@ -149,14 +150,14 @@ class ProductDetailPage extends StatelessWidget {
                                 ScaffoldMessenger.of(context)
                                     .showSnackBar(
                                   const SnackBar(
-                                    content: Text('Added to cart'),
+                                    content: Text(AppText.addedToCart),
                                     duration: Duration(seconds: 1),
                                   ),
                                 );
                               },
                               style: AppButtonStyles.primary,
                               child: Text(
-                                'Add to cart',
+                                AppText.addToCart,
                                 style: AppTextStyles.buttonLabelWhite(),
                               ),
                             ),

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/logout_header.dart';
 import '../../../../shared/widgets/product_image.dart';
@@ -59,16 +60,16 @@ class _ProductListPageState extends State<ProductListPage> {
                 builder: (context, state) {
                   final name = state is AuthAuthenticated
                       ? state.user.name
-                      : 'Username';
+                      : AppText.defaultUsername;
                   return Text(
-                    'Welcome,\n$name',
+                    '${AppText.welcomePrefix}$name',
                     style: AppTextStyles.welcomeTitle(),
                   );
                 },
               ),
             ),
             const SizedBox(height: 32),
-            Text('Fake Store', style: AppTextStyles.sectionTitle()),
+            Text(AppText.appName, style: AppTextStyles.sectionTitle()),
             const SizedBox(height: 22),
             Expanded(
               child: BlocBuilder<ProductListBloc, ProductListState>(
@@ -87,7 +88,7 @@ class _ProductListPageState extends State<ProductListPage> {
                             onPressed: () => context
                                 .read<ProductListBloc>()
                                 .add(LoadProducts()),
-                            child: const Text('Retry'),
+                            child: const Text(AppText.retry),
                           ),
                         ],
                       ),

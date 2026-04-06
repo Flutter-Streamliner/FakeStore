@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class WelcomePage extends StatelessWidget {
@@ -36,7 +37,7 @@ class WelcomePage extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Fake Store',
+                      AppText.appName,
                       style: AppTextStyles.urbanist(
                         fontSize: 28,
                         fontWeight: FontWeight.w600,
@@ -51,7 +52,7 @@ class WelcomePage extends StatelessWidget {
                         onPressed: () => context.push('/login'),
                         style: AppButtonStyles.primary,
                         child: Text(
-                          'Login',
+                          AppText.login,
                           style: AppTextStyles.urbanist(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,

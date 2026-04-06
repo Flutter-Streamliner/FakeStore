@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/constants/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/logout_header.dart';
 import '../../../../shared/widgets/product_image.dart';
@@ -25,7 +26,7 @@ class WishlistPage extends StatelessWidget {
           children: [
             const SizedBox(height: 16),
             LogoutHeader(
-              title: Text('Wishlist', style: AppTextStyles.welcomeTitle()),
+              title: Text(AppText.wishlist, style: AppTextStyles.welcomeTitle()),
             ),
             const SizedBox(height: 30),
             Expanded(
@@ -34,7 +35,7 @@ class WishlistPage extends StatelessWidget {
                   if (state.products.isEmpty) {
                     return Center(
                       child: Text(
-                        'Your wishlist is empty',
+                        AppText.wishlistEmpty,
                         style: AppTextStyles.urbanist(
                           fontSize: 16,
                           color: AppColors.hintText,
@@ -128,14 +129,14 @@ class _WishlistItemCard extends StatelessWidget {
                         context.read<CartBloc>().add(AddToCart(product));
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Added to cart'),
+                            content: Text(AppText.addedToCart),
                             duration: Duration(seconds: 1),
                           ),
                         );
                       },
                       style: AppButtonStyles.secondaryWhite,
                       child: Text(
-                        'Add to cart',
+                        AppText.addToCart,
                         style: AppTextStyles.wishlistButton(),
                       ),
                     ),

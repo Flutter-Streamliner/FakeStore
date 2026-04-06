@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/app_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
@@ -47,15 +48,15 @@ class MainShell extends StatelessWidget {
           items: [
             BottomNavigationBarItem(
               icon: _svgIcon('home.svg', currentIndex == 0),
-              label: 'Home',
+              label: AppText.navHome,
             ),
             BottomNavigationBarItem(
               icon: _svgIcon('wishlist.svg', currentIndex == 1),
-              label: 'Wishlist',
+              label: AppText.navWishlist,
             ),
             BottomNavigationBarItem(
               icon: _svgIcon('cart.svg', currentIndex == 2),
-              label: 'Cart',
+              label: AppText.navCart,
             ),
           ],
         ),
